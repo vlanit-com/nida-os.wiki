@@ -1,6 +1,25 @@
 # Release Notes
 
-> Обновлено: 2026-11-13 (1.2.5) · Полный список файлов и checksums — на [странице релизов](https://github.com/vlanit-com/vlanit-pbx-os/releases).
+> Обновлено: 2026-11-13 (1.2.6)
+
+## 1.2.6 (2026-11-13)
+
+Полевые исправления по тесту 1.2.4 (закрыты issue #15–#19):
+
+- sudo и владение файлами: вся система root:root; сборка только в контейнере,
+  guard от uid ≥ 1000 в образе.
+- Firewall: убрано тестовое правило 10.0.2.0/24 accept.
+- Пароль веб-админа из мастера реально доходит до MikoPBX (VLANIT-ENV в
+  секции [Container] quadlet — Environment= из [Service] контейнеру не
+  передаётся).
+- Остановка контейнера 120 с (было 10); PidsLimit 8192 — оба параметра в
+  настройке /etc/vlanit/mikopbx-container.conf.
+- ssh.service стартует без падений: ключи генерируются до старта sshd.
+- Часовой пояс спрашивается в мастере (дефолт Europe/Moscow).
+
+Тестирование (QEMU/KVM, UEFI): 42 проверки агента PASS + WARN-CHECK
+reboot-api-login (upstream-баг #10). Спека: docs/specs/1.2.6-field-fixes.md.
+ · Полный список файлов и checksums — на [странице релизов](https://github.com/vlanit-com/vlanit-pbx-os/releases).
 
 ## 1.2.5 (2026-11-13)
 
