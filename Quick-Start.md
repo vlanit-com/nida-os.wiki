@@ -1,19 +1,19 @@
 # Быстрый старт
 
-> Актуально для 1.2.2 · Обновлено: 2026-11-13
+> Актуально для 1.2.3 · Обновлено: 2026-11-13
 
 ## 1. Скачайте ISO
 
 [Страница релизов](https://github.com/vlanit-com/vlanit-pbx-os/releases) → последний релиз →
-`VLANit-PBX-1.2.2-amd64.iso`. Проверьте контрольную сумму:
+`VLANit-PBX-1.2.3-amd64.iso`. Проверьте контрольную сумму:
 
 ```bash
-sha256sum -c VLANit-PBX-1.2.2-amd64.iso.sha256
+sha256sum -c VLANit-PBX-1.2.3-amd64.iso.sha256
 ```
 
 ## 2. Запишите на флешку (любой способ)
 
-- **Linux:** `sudo dd if=VLANit-PBX-1.2.2-amd64.iso of=/dev/sdX bs=4M status=progress` (все данные на флешке будут удалены!)
+- **Linux:** `sudo dd if=VLANit-PBX-1.2.3-amd64.iso of=/dev/sdX bs=4M status=progress` (все данные на флешке будут удалены!)
 - **Windows:** Rufus → режим **DD-образ**; или balenaEtcher
 - **macOS:** `sudo dd if=... of=/dev/rdiskN bs=4m`; или balenaEtcher
 - **Ventoy:** скопируйте ISO на подготовленную флешку
@@ -23,7 +23,7 @@ sha256sum -c VLANit-PBX-1.2.2-amd64.iso.sha256
 ## 3. Установите
 
 1. Загрузите устройство в **UEFI-режиме** с флешки (Boot Menu: F11/F12).
-2. В меню GRUB выберите «Установить VLANit PBX OS 1.2.2 (UEFI)».
+2. В меню GRUB выберите «Установить VLANit PBX OS 1.2.3 (UEFI)».
 3. Пройдите мастер (7 экранов, русский): диск → сеть → hostname, админ, SSH, WireGuard → подтверждение.
    **Диск будет полностью очищен. Минимальный размер — 50 ГБ.**
 

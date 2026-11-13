@@ -1,6 +1,6 @@
 # FAQ и известные проблемы
 
-> Актуально для 1.2.2 · Обновлено: 2026-11-13 · Пополняется по обращениям; взрослые пункты переезжают в [troubleshooting репозитория](https://github.com/vlanit-com/vlanit-pbx-os/blob/master/docs/troubleshooting.md).
+> Актуально для 1.2.3 · Обновлено: 2026-11-13 · Пополняется по обращениям; взрослые пункты переезжают в [troubleshooting репозитория](https://github.com/vlanit-com/vlanit-pbx-os/blob/master/docs/troubleshooting.md).
 
 ## Установка и загрузка
 

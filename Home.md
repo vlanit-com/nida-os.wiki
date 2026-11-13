@@ -1,6 +1,6 @@
 # VLANit PBX OS — документация проекта
 
-> Актуально для версии **1.2.2** · [Репозиторий](https://github.com/vlanit-com/vlanit-pbx-os) · [Релизы и ISO](https://github.com/vlanit-com/vlanit-pbx-os/releases)
+> Актуально для версии **1.2.3** · [Репозиторий](https://github.com/vlanit-com/vlanit-pbx-os) · [Релизы и ISO](https://github.com/vlanit-com/vlanit-pbx-os/releases)
 
 VLANit PBX OS — автономный установочный ISO: Debian 13 + Podman + MikoPBX в контейнере, Btrfs со снапшотами, WireGuard, OTA-обновления.
 
