@@ -1,8 +1,18 @@
 # Release Notes
 
-> Обновлено: 2026-11-13 (1.2.4) · Полный список файлов и checksums — на [странице релизов](https://github.com/vlanit-com/vlanit-pbx-os/releases).
+> Обновлено: 2026-11-13 (1.2.5) · Полный список файлов и checksums — на [странице релизов](https://github.com/vlanit-com/vlanit-pbx-os/releases).
 
-## 1.2.4 (2026-11-13)
+## 1.2.5 (2026-11-13)
+
+Ядро: гарантированно последнее из trixie-security — 6.12.116+deb13-amd64 (в 1.2.4 было 6.12.107):
+
+- Корень 1: mmdebstrap очищает /etc/resolv.conf в rootfs → apt в chroot молча не резолвил, security/updates-апгрейды не применялись. Фикс: rm висячего symlink + cp -L.
+- Корень 2: security/updates-источники писались после full-upgrade. Фикс: источники до full-upgrade.
+- Guard сборки: linux-image-amd64 Installed == Candidate, иначе шаг падает.
+- Старые ядра вычищаются явным purge: golden-образ 471M → 322M.
+- Детали: docs/specs/1.2.5-kernel-latest.md (issue #11).
+
+Тестирование (QEMU/KVM, UEFI): 36 PASS + 1 WARN-CHECK (reboot-api-login — известный upstream-баг MikoPBX, issue #10).
 
 Харденинг, закрыт весь фидбек полевых тестов 1.2.2:
 
