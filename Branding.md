@@ -1,6 +1,6 @@
 # Брендинг
 
-> Актуально для **1.3.3** · Обновлено: 2026-11-19
+> Актуально для **1.4.1** · Обновлено: 2026-11-19
 
 Фирменная стилистика VLANit PBX OS основана на [vlanit.com](https://vlanit.com/).
 
@@ -24,21 +24,37 @@
 вариант для тёмного фона — GRUB, Plymouth, генераторы). Исходник —
 vlanit.com (`/assets/logo/vlanit-logo-on-dark.svg`).
 
+## Plymouth (заставка загрузки)
+
+Тема `vlanit`: логотип по центру на тёмном фоне `#09090b`, золотой прогресс.
+С 1.4.1 логотип — основной элемент splash (не только мелкий watermark).
+
+![Plymouth: фирменная заставка](images/branding-1.4.0/plymouth-splash.png)
+
+На устройстве: `/usr/share/plymouth/themes/vlanit/`, `Theme=vlanit` в
+`/etc/plymouth/plymouthd.conf`. Спека:
+[`docs/specs/1.3.2-plymouth-verify.md`](https://github.com/vlanit-com/vlanit-pbx-os/blob/feature/gui-installer/docs/specs/1.3.2-plymouth-verify.md).
+
 ## Где используется в ОС
 
 - **Меню GRUB установочного ISO** — фирменный фон, золотые полосы, логотип,
   жёлтое выделение.
-- **Plymouth** (загрузка/выключение) — watermark, тёмный фон, золотой прогресс.
+- **Plymouth** (загрузка/выключение) — логотип по центру, тёмный фон,
+  золотой прогресс.
 - **TUI установщика (dialog)** — с 1.3.3 полный `installer/dialogrc`: чёрный
   фон всех виджетов (включая menubox), золотые рамки/заголовки/теги,
-  выделение чёрный-на-белом. Пропуск ключей давал defaults Debian (серые
-  списки) — исправлено. См. [Экраны установки](Installation-Screens).
+  выделение чёрный-на-белом. См. [Экраны установки](Installation-Screens).
+- **GUI-установщик** — профили `installer/branding/<profile>/`
+  (`VLANIT_BRANDING`); галерея:
+  [`docs/gui-installer.md`](https://github.com/vlanit-com/vlanit-pbx-os/blob/feature/gui-installer/docs/gui-installer.md).
 - **Консоль** — баннер в `/etc/issue`, MOTD, `ANSI_COLOR` в `/etc/os-release`.
 
 ## Генерация ассетов
 
 Фон GRUB и шрифт `unicode.pf2` — при сборке ISO (`branding/make-grub-bg.py`,
-`scripts/50-iso.sh`). В git только SVG и генераторы.
+`scripts/50-iso.sh`). Plymouth-логотип — `scripts/install-plymouth-theme.sh`
+из SVG. В git — SVG и генераторы; PNG сплэша для доков —
+`docs/branding/shots/`.
 
 ## Для партнёрских материалов
 
