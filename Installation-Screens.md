@@ -1,88 +1,89 @@
 # Экраны установки
 
-> Актуально для версии **1.3.3** (+ Plymouth-скрин 1.4.1) · Обновлено: 2026-11-19
+> Актуально для версии **1.4.1** · Обновлено: 2026-11-19
 
-Полный проход мастера установки VLANit PBX OS: фирменная тема dialog
-(чёрный фон, золотые рамки/заголовки, выделение чёрный-на-белом — без
-серых списков Debian defaults), выбор дисков с зеркалом RAID1,
-псевдографический прогресс со статусами и ETA, первая загрузка.
-Снято на QEMU (2 × 40 ГиБ, UEFI, KVM); на железе экраны те же.
-Спека темы: [1.3.3-installer-theme.md](https://github.com/vlanit-com/vlanit-pbx-os/blob/master/docs/specs/1.3.3-installer-theme.md)
-· галерея в репо: [installer-theme-gallery.md](https://github.com/vlanit-com/vlanit-pbx-os/blob/master/docs/installer-theme-gallery.md).
+Primary UI — **графический мастер** (HTML + `netsurf-fb`). Fallback:
+Cursive TUI (`vlanit-tui`), затем `dialog`. Шаги одни и те же
+(`installer/screens.yaml`). Скрины GUI — mock-probe (2×SSD UEFI);
+на железе тот же интерфейс, данные оборудования реальные.
 
-Кадры мастера и gauge — 1.3.3. Экран завершения, firstboot, MOTD, lvs,
-doctor — без изменений UI с 1.3.2 (подставлены оттуда).
+Галерея в репозитории:
+[`docs/gui-installer.md`](https://github.com/vlanit-com/vlanit-pbx-os/blob/feature/gui-installer/docs/gui-installer.md)
+· спека:
+[`docs/specs/gui-installer.md`](https://github.com/vlanit-com/vlanit-pbx-os/blob/feature/gui-installer/docs/specs/gui-installer.md).
+Полная инструкция: [`docs/installation.md`](https://github.com/vlanit-com/vlanit-pbx-os/blob/feature/gui-installer/docs/installation.md).
+
+Принудительный UI в cmdline GRUB: `vlanit.ui=gui|tui|dialog`.
 
 ## Загрузка с USB
 
-![Меню загрузки GRUB](images/install-1.3.3/01-grub-menu.png)
+![Меню загрузки GRUB](images/install-1.4.1/00-grub-menu.png)
 
-Фирменный фон GRUB, пункты «Установить VLANit PBX OS 1.3.3 (UEFI)» и
-«(режим отладки)». Таймаут 5 секунд, далее загрузка автоматическая.
+Фирменный фон GRUB, пункт «Установить VLANit PBX OS … (UEFI)» и режим
+отладки. Таймаут → автозагрузка. Нужен UEFI (Legacy BIOS не поддерживается).
 
-## Мастер установки
+После GRUB — фирменная заставка [Plymouth](Branding), затем мастер.
 
-Все диалоги — в фирменной теме (backtitle «VLANit PBX OS 1.3.3 —
-установка» вверху каждого экрана).
+## Мастер (GUI)
 
-**1. Проверка оборудования** — CPU, объём ОЗУ, сетевые интерфейсы,
-режим загрузки:
+**1. Оборудование** — CPU, ОЗУ, интерфейсы, UEFI. Без UEFI дальше нельзя:
 
-![Экран 1. Проверка оборудования](images/install-1.3.3/02-hardware.png)
+![Экран 1. Проверка оборудования](images/install-1.4.1/01-hardware.png)
 
-**2. Выбор диска** — все найденные накопители; выбранный будет полностью
-очищен. Список на чёрном фоне (не серый menubox):
+**2. Диск** — целевой накопитель (будет очищен); схема ESP / System LVM /
+Data:
 
-![Экран 2. Выбор диска](images/install-1.3.3/03-disk-select.png)
+![Экран 2. Выбор диска](images/install-1.4.1/02-disk.png)
 
-**Режим дисков** — при двух и более накопителях предлагается зеркало
-RAID1 (отказоустойчивость):
+При двух и более дисках — один диск или **зеркало RAID1**:
 
-![Режим дисков: один или зеркало](images/install-1.3.3/04-disk-mode.png)
+![Экран 2. RAID1](images/install-1.4.1/02b-disk-raid.png)
 
-![Второй диск зеркала](images/install-1.3.3/04b-mirror-disk2.png)
+**3. Сеть** — интерфейс, DHCP или static (адрес / шлюз / DNS):
 
-![Подтверждение зеркала](images/install-1.3.3/05-mirror-confirm.png)
+![Экран 3. Сеть](images/install-1.4.1/03-network.png)
 
-**3. Настройка сети** — интерфейс и режим (DHCP или статический IPv4
-с шлюзом и DNS):
+**4. Система и MikoPBX** — hostname, админ (пароль ≥ 8), SSH, часовой
+пояс, имя и пароль веб-АТС (пусто = автоген). WireGuard — на следующем
+шаге:
 
-![Экран 3. Настройка сети](images/install-1.3.3/06-network.png)
+![Экран 4. Система и MikoPBX](images/install-1.4.1/04-system.png)
 
-**4. Параметры системы** — hostname, локальный администратор и пароль,
-SSH, часовой пояс, WireGuard (по желанию). Короткий пароль или невалидный
-часовой пояс возвращают к повторному вводу, не прерывая установку:
+**5. WireGuard** — включить после установки или нет; адрес wg0 и порт
+(при «не включать» не применяются):
 
-![Экран 4. Параметры системы](images/install-1.3.3/07-system-params.png)
+![Экран 5. WireGuard](images/install-1.4.1/05-wireguard.png)
 
-**5. Подтверждение** — сводка всех параметров; установка начинается
-только после явного «Да»:
+**6. Подтверждение** — сводка (в т.ч. WG) перед стиранием диска:
 
-![Экран 5. Подтверждение установки](images/install-1.3.3/08-summary.png)
+![Экран 6. Подтверждение](images/install-1.4.1/06-confirm.png)
 
-## Установка: прогресс со статусами и временем
+**7. Установка** — процент, статус, ETA (без JS, meta-refresh). Журнал:
+`/var/log/vlanit-install.log`:
 
-Экран установки — псевдографический индикатор: текущий этап, процент и
-оценка «осталось ~N мин» (калибрована по типовой длительности этапов):
+![Экран 7. Установка](images/install-1.4.1/07-progress.png)
 
-| Разметка и хранилище | Развёртывание / импорт | Загрузчик |
-|---|---|---|
-| ![Начало](images/install-1.3.3/09-gauge-early.png) | ![Середина](images/install-1.3.3/10-gauge-mid.png) | ![Загрузчик](images/install-1.3.3/11-gauge-bootloader.png) |
+**8. Завершение** — IP, URL веб-админки, пароль АТС / WG pubkey / RAID
+при наличии; reboot:
 
-Fill полосы на VGA выглядит коричневато (YELLOW как фон 16-цветной
-палитры) — рамка и заголовок при этом золотые. Детали этапов —
-`/var/log/vlanit-install.log` и serial.
+![Экран 8. Завершение](images/install-1.4.1/08-finish.png)
 
-**7. Установка завершена** — версии, IP, веб-интерфейс, статус зеркала.
-Если пароль веб-админа не задан в мастере — генерируется здесь:
+## Fallback
 
-![Экран 7. Установка завершена](images/install-1.3.3/12-finish.png)
+| Условие | UI |
+|---|---|
+| `/dev/fb0` + `netsurf-fb` | HTML GUI (скрины выше) |
+| нет fb / GUI упал | `vlanit-tui` (Cursive) |
+| нет бинаря TUI | `dialog` (тема 1.3.3) |
+| `autoinstall.yaml` | без UI |
+
+Старые скрины dialog 1.3.3: `images/install-1.3.3/` (архив).
 
 ## Первая загрузка
 
-После перезагрузки (USB можно извлечь) — Plymouth и консольный баннер.
+После reboot (USB можно извлечь) — Plymouth, затем консоль.
 
-**Plymouth (1.4.1)** — логотип VLANit по центру на тёмном фоне:
+**Plymouth** — логотип VLANit по центру:
 
 ![Plymouth: фирменная заставка](images/branding-1.4.0/plymouth-splash.png)
 
@@ -90,18 +91,17 @@ Fill полосы на VGA выглядит коричневато (YELLOW ка�
 
 ![Первая загрузка](images/install-1.3.3/13-firstboot.png)
 
-Вход локальным администратором из мастера. MOTD — версия и команды:
+Вход — локальный администратор из мастера. MOTD — версия и команды:
 
 ![Вход и MOTD](images/install-1.3.3/14-login-motd.png)
 
-Геометрия: root-LV — 25 % диска (`system_size_pct`), Data — остаток;
-зеркало RAID1:
+Геометрия LVM (root = `system_size_pct` % usable, Data — остаток;
+зеркало RAID1 при выборе):
 
 ![lvs](images/install-1.3.3/15-lvs.png)
 
-Сводная диагностика: `sudo vlanit-doctor`:
+Диагностика: `sudo vlanit-doctor`:
 
 ![vlanit-doctor](images/install-1.3.3/16-doctor.png)
 
-Дальше — [Быстрый старт](Quick-Start): вход в веб-интерфейс MikoPBX,
-настройка SIP.
+Дальше — [Быстрый старт](Quick-Start): веб-интерфейс MikoPBX, SIP.
