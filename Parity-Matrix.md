@@ -1,11 +1,11 @@
-# Паритет настроек: старый бокс → VLANit PBX OS
+# Паритет настроек: старый бокс → Nida OS
 
-> Актуально для **1.4.1** · Обновлено: 2026-11-19 · Issue #40  
+> Актуально для **1.4.8** · Обновлено: 2026-12-13 · Issue #40  
 > Источник сверки: `pbx-box-standard/media/DEBIAN13_MIGRATION_PLAN.md` «Матрица переноса настроек системы».
 
-Сверка системных настроек Ubuntu-стика (pbx-box-standard) с as-built VLANit PBX OS. Статусы: **OK** паритет/осознанная замена · **DIFF** иное решение · **N/A** не переносится · **FIELD** проверить в поле.
+Сверка системных настроек Ubuntu-стика (pbx-box-standard) с as-built Nida OS. Статусы: **OK** паритет/осознанная замена · **DIFF** иное решение · **N/A** не переносится · **FIELD** проверить в поле.
 
-| Настройка (старый бокс) | Старый (Ubuntu 26.04 / стик) | VLANit PBX OS 1.4.x | Решение |
+| Настройка (старый бокс) | Старый (Ubuntu 26.04 / стик) | Nida OS 1.4.x | Решение |
 |---|---|---|---|
 | Hostname | BOX_HOSTNAME | мастер установки → `/etc/hostname` | OK |
 | User + sudo | `vlanit` + sudo | локальный админ из мастера, sudo с паролем | OK (имя может отличаться) |
@@ -22,11 +22,11 @@
 | ESP на обоих дисках | ESP-B = копия A | ESP-A + ESP-B, grub на оба | OK |
 | Swap | нет | нет | OK |
 | Пакеты бокса: qemu/libvirt/virtinst | в пуле стика | **нет** в golden | N/A — appliance АТС, не hypervisor-host |
-| restic | в пуле | нет; бэкап = `vlanit-backup` (tar.zst) | OK — замена аналогом |
+| restic | в пуле | нет; бэкап = `nida-backup` (tar.zst) | OK — замена аналогом |
 | smartmontools / nvme-cli / efibootmgr | да | по составу образа (doctor/диагностика) | FIELD — сверить на железе |
 | MikoPBX | rootful Podman, bridge br0 | quadlet, `Network=host` | DIFF — среда иная; данные `/cf`+`/storage` переносятся (#41) |
 | fail2ban | host | host (journald, sshd) | OK |
-| Логи | US9 / install-logs | journald persistent 200M + `/var/log/vlanit-*.log` | DIFF — без US9-стика |
+| Логи | US9 / install-logs | journald persistent 200M + `/var/log/nida-*.log` | DIFF — без US9-стика |
 | Ubuntu Pro / Livepatch | опционально | нет | N/A |
 | Secure Boot | подписанный shim | SB off на целевых боксах | N/A (как в плане стика) |
 

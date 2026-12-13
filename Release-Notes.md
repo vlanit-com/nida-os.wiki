@@ -1,6 +1,20 @@
 # Release Notes
 
-> Обновлено: 2026-11-19
+> Обновлено: 2026-12-13
+
+Полный список — [CHANGELOG](https://github.com/vlanit-com/nida-os/blob/master/CHANGELOG.md) · ISO — [релизы](https://github.com/vlanit-com/nida-os/releases).
+
+## 1.4.8 (2026-12-12)
+
+- Продукт **Nida OS**: ISO `Nida-OS-*-amd64.iso`, тёмный бренд GRUB/Plymouth/installer.
+- **Alpine dual-track:** `Nida-OS-1.4.8-alpine-amd64.iso` (OpenRC). CI догружает alpine в тот же тег `v1.4.8`, Debian ISO не перезаписывается.
+- Скрины Alpine dialog: [Экраны установки](Installation-Screens).
+- ISO: [v1.4.8](https://github.com/vlanit-com/nida-os/releases/tag/v1.4.8).
+
+## 1.4.7 (2026-11-27)
+
+- HTML GUI — primary: harden `netsurf-fb`; fallback TUI/dialog. `nida.ui=` только принудительно.
+- ISO: [v1.4.7](https://github.com/vlanit-com/nida-os/releases/tag/v1.4.7).
 
 ## 1.3.3 (2026-11-18)
 
@@ -99,7 +113,7 @@ reboot-api-login (upstream-баг #10).
 
 Тестирование (QEMU/KVM, UEFI): 42 проверки агента PASS + WARN-CHECK
 reboot-api-login (upstream-баг #10). Спека: docs/specs/1.2.6-field-fixes.md.
- · Полный список файлов и checksums — на [странице релизов](https://github.com/vlanit-com/vlanit-pbx-os/releases).
+ · Полный список файлов и checksums — на [странице релизов](https://github.com/vlanit-com/nida-os/releases).
 
 ## 1.2.5 (2026-11-13)
 

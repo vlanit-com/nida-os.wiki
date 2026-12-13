@@ -1,50 +1,50 @@
 # Runbooks
 
-> Актуально для **1.4.1** · Обновлено: 2026-11-19
+> Актуально для **1.4.8** · Обновлено: 2026-12-13
 
 Пошаговые сценарии эксплуатации. SSH → пользователь-администратор, `sudo -i` для root-команд.
 
 См. также: **[Замена диска / зеркало LVM](Mirror-Disk-Replace)** · **[Паритет со старым боксом](Parity-Matrix)**
 
-## Обновление устройства (`vlanit-update`)
+## Обновление устройства (`nida-update`)
 
-1. Получите подписанный пакет (`vlanit-update-*.tar` + `.asc`).
+1. Получите подписанный пакет (`nida-update-*.tar` + `.asc`).
 2. Скопируйте на USB, смонтируйте на устройстве.
 3. В удобное окно (звонки прервутся на рестарт АТС):
 
    ```bash
-   sudo vlanit-update            # сканирует USB, сводка, YES
+   sudo nida-update            # сканирует USB, сводка, YES
    ```
 
 4. GPG → версии → снапшот `pre-update` → образ АТС → health-check MikoPBX.
-5. Проверьте веб. Журнал: `/var/log/vlanit-update.log`.
+5. Проверьте веб. Журнал: `/var/log/nida-update.log`.
 
-## Откат после сбоя (`vlanit-rollback`)
+## Откат после сбоя (`nida-rollback`)
 
 ```bash
-sudo vlanit-rollback            # список снапшотов → выбор → YES
+sudo nida-rollback            # список снапшотов → выбор → YES
 ```
 
 Система и данные АТС вернутся к снапшоту, перезагрузка. Изменения в `/cf` и `/storage` после снапшота теряются — это защита.
 
-## Бэкап на USB (`vlanit-backup`)
+## Бэкап на USB (`nida-backup`)
 
 ```bash
-sudo vlanit-backup              # найдёт USB, проверит место, спросит подтверждение
+sudo nida-backup              # найдёт USB, проверит место, спросит подтверждение
 ```
 
-Останавливает MikoPBX, пишет каталог `vlanit-backup-<host>-<дата>.tar.zst` с `data.tar.zst` (`/var/spool/mikopbx/cf` + `storage`), `system-etc.tar.zst` (`/etc` без `atc-admin-password`), `SHA256SUMS`, `backup-manifest.json`. Затем стартует контейнер и ждёт готовности.
+Останавливает MikoPBX, пишет каталог `nida-backup-<host>-<дата>.tar.zst` с `data.tar.zst` (`/var/spool/mikopbx/cf` + `storage`), `system-etc.tar.zst` (`/etc` без `atc-admin-password`), `SHA256SUMS`, `backup-manifest.json`. Затем стартует контейнер и ждёт готовности.
 
 ![Пример: бэкап на USB](images/runbooks-1.4.1/04-backup-usb.png)
 
-Журнал: `/var/log/vlanit-backup.log`. На стенде: Т9 PASS.
+Журнал: `/var/log/nida-backup.log`. На стенде: Т9 PASS.
 
-### Восстановление на том же классе ОС (VLANit → VLANit)
+### Восстановление на том же классе ОС (Nida → Nida)
 
 ```bash
 sudo systemctl stop mikopbx
 # смонтировать USB с архивом, например /mnt/usb
-cd /mnt/usb/vlanit-backup-<host>-<ts>.tar.zst   # это каталог
+cd /mnt/usb/nida-backup-<host>-<ts>.tar.zst   # это каталог
 sha256sum -c SHA256SUMS
 sudo tar -C / --zstd -xf data.tar.zst
 # system-etc — только если целевая система того же поколения и вы
@@ -56,7 +56,7 @@ systemctl is-active mikopbx
 curl -kI https://127.0.0.1/ | head -1
 ```
 
-После восстановления пароль веб-админа АТС **ротируется** (`vlanit-atc-secret`) — старый из бэкапа намеренно не едет на USB.
+После восстановления пароль веб-админа АТС **ротируется** (`nida-atc-secret`) — старый из бэкапа намеренно не едет на USB.
 
 ![Пример: restore + проверка](images/runbooks-1.4.1/05-restore-check.png)
 
@@ -77,7 +77,7 @@ Issue #41. Старый бокс: MikoPBX в rootful Podman (часто bridge `
 
 3. Зафиксировать: версию MikoPBX, uid/gid владельца файлов (`ls -ln`), IP/SIP-транки (понадобятся после).
 
-### B. На новом устройстве (VLANit PBX OS)
+### B. На новом устройстве (Nida OS)
 
 1. Чистая установка 1.4.x, сеть/админ/WG из мастера. Дождаться `mikopbx` active.
 2. Остановить контейнер: `sudo systemctl stop mikopbx`.
@@ -91,7 +91,7 @@ Issue #41. Старый бокс: MikoPBX в rootful Podman (часто bridge `
    #   /var/spool/mikopbx/storage
    ```
 
-4. Владелец: на VLANit данные под контейнером с host-сетью; проверить
+4. Владелец: на Nida данные под контейнером с host-сетью; проверить
 
    ```bash
    sudo ls -ln /var/spool/mikopbx/cf | head
@@ -99,7 +99,7 @@ Issue #41. Старый бокс: MikoPBX в rootful Podman (часто bridge `
    # (сверить с `podman inspect mikopbx` / документацией образа; часто 1001:1001)
    ```
 
-5. **Не** накатывать `system-etc` со старого Ubuntu-бокса целиком (ufw/netplan/chrony сломают хост). Сеть и WG — из мастера VLANit.
+5. **Не** накатывать `system-etc` со старого Ubuntu-бокса целиком (ufw/netplan/chrony сломают хост). Сеть и WG — из мастера Nida.
 6. Старт и проверка:
 
    ```bash
@@ -135,16 +135,16 @@ Issue #41. Старый бокс: MikoPBX в rootful Podman (часто bridge `
 ## Снапшоты Btrfs
 
 ```bash
-sudo vlanit-snapshot create before-change
-sudo vlanit-snapshot list
-sudo vlanit-snapshot delete <имя>
+sudo nida-snapshot create before-change
+sudo nida-snapshot list
+sudo nida-snapshot delete <имя>
 ```
 
 ## Контроль здоровья устройства
 
 ```bash
 systemctl status mikopbx
-vlanit-doctor
+nida-doctor
 fail2ban-client status sshd
 wg show
 ```
