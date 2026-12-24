@@ -7,6 +7,7 @@ Nida OS — автономный установочный ISO: Debian 13 **ил�
 ## Для пользователей и инженеров в поле
 
 - **[Быстрый старт](Quick-Start)** — 5 шагов: скачать ISO, записать флешку, установить, войти в MikoPBX.
+- **[Connect Nida Edge to Nida Portal](Connect-Nida-Edge)** — English: Edge shows model, serial, and code; open portal `/add`, sign in, tap Connect. Old enrol stays as fallback.
 - **[Экраны установки](Installation-Screens)** — GUI-мастер (Debian) и dialog-walk Alpine: диски, RAID1, прогресс, первая загрузка.
 - **[FAQ и известные проблемы](FAQ)** — живой список решений типовых проблем.
 - **[Runbooks](Runbooks)** — обновление, откат, бэкап/restore, миграция АТС со старого бокса, WireGuard.
